@@ -33,7 +33,8 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     /* ----- Particle cloud ----- */
-    const COUNT = window.innerWidth < 768 ? 2200 : 5000;
+    const lowEnd = (navigator.hardwareConcurrency || 4) <= 4;
+    const COUNT = window.innerWidth < 768 ? 1500 : lowEnd ? 2500 : 5000;
     const positions = new Float32Array(COUNT * 3);
     const colors = new Float32Array(COUNT * 3);
 
@@ -121,6 +122,7 @@
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
+      if (document.hidden) return;
       const t = clock.getElapsedTime();
 
       // Ease the camera toward the pointer for parallax
